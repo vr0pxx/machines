@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Máquinas HTB</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles/main.css">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="p-4 md:p-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-4xl font-bold text-left">
+        Hacking <span class="text-green-500">Vault</span>
+      </h1>
+      <div class="flex gap-4">
+        <a href="#" class="link-tutorial">Canary</a>
+        <a href="#" class="link-tutorial">PGP Key</a>
+      </div>
+    </div>
+    <div class="mb-8">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input w-full p-4 rounded-lg text-lg"
+        placeholder="Buscar por nombre, SO, dificultad (easy/medium/hard/insane), certificación (OSCP/CPTS)..."
+      >
+    </div>
+    <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+      <div class="count-bubble px-4 py-2">
+        <span class="counter" id="machineCounter">0</span> máquinas disponibles
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="flex items-center">
+          <label for="cardsPerPage" class="text-gray-400 mr-2">Cards por página:</label>
+          <select id="cardsPerPage" class="dropdown">
+            <option value="9">9</option>
+            <option value="27">27</option>
+            <option value="45">45</option>
+          </select>
+        </div>
+        <div class="flex justify-center items-center space-x-2">
+          <button id="firstPage" class="pagination-btn">«</button>
+          <button id="prevPage" class="pagination-btn"><</button>
+          <span id="pageIndicator" class="text-gray-200">Página 1</span>
+          <button id="nextPage" class="pagination-btn">></button>
+          <button id="lastPage" class="pagination-btn">»</button>
+        </div>
+      </div>
+    </div>
+    <div class="cards-wrapper">
+      <div id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+    <div id="error" class="text-red-500 mt-4"></div>
+  </div>
+
+  <!-- Modal for machine details -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span id="modalClose" class="modal-close">×</span>
+      <div class="modal-left">
+        <h3 class="text-xl font-bold mb-4">Video Tutorial</h3>
+        <div id="modalVideo"></div>
+      </div>
+      <div class="modal-right">
+        <h3 id="modalTitle" class="text-2xl font-bold text-green-500 mb-4"></h3>
+        <div id="modalDifficulty" class="mb-4"></div>
+        <div class="flex items-center mb-4">
+          <span id="modalIp" class="text-gray-400 font-mono"></span>
+          <span class="mx-2 text-gray-500">|</span>
+          <span id="modalOs" class="pill-os px-3 py-1 rounded-full text-sm"></span>
+        </div>
+        <div class="mb-4">
+          <p class="text-gray-400 mb-1">Técnicas:</p>
+          <div id="modalTechniques" class="flex flex-wrap"></div>
+        </div>
+        <div class="mb-4">
+          <p class="text-gray-400 mb-1">Certificaciones:</p>
+          <div id="modalCerts" class="flex flex-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/main.js"></script>
+</body>
+</html>
